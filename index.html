@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link rel="shortcut icon" href="unnamed-removebg-preview.png" type="image/x-icon">
+    <meta proprety="og:img" content="Gemini_Generated_Image_g7uhiig7uhiig7uh.png">
+    <title>صراع العروش - حرب الممالك</title>
+    <!-- استيراد الخطوط والأيقونات -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- إعدادات الصفحة الأساسية --- */
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #87ceeb;
+        font-family: "Cairo", sans-serif;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+/* --- شريط التنقل العلوي --- */
+  #game-navbar {
+    display: flex;
+    position: fixed;
+    top: -10px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 90%;
+    max-width: 1200px;
+    height: 50px;
+    padding: 0 15px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid #f1c40f;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+    z-index: 999;
+  }
+  @media (min-width: 330px) and (max-width: 781px) {
+    #game-navbar {
+      height: 48px;
+      padding: 0 10px;
+      margin-top: 20px;
+    }
+    .nav-item {
+      font-size: 5px;
+    }
+    .nav-value {
+      font-size: 5px;
+    }
+  }
+
+  .glass-card {
+    width: 380px;
+  }
+  .modal-content {
+    width: 90%;
+  }
+  .unit-card {
+    gap: 15px;
+  }
+  .tab-btn {
+    font-size: 15px;
+  }
+
+  .nav-item {
+    color: #e0e0e0;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    text-shadow: 1px 1px 2px black;
+  }
+  .nav-item:hover {
+    color: #f1c40f;
+    transform: scale(1.05);
+  }
+  .nav-value {
+    font-size: 9px;
+    color: #f1c40f;
+    margin-top: 2px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.6);
+  }
+
+  /* --- واجهة تسجيل الدخول --- */
+  #ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  .glass-card {
+    background: rgba(20, 20, 20, 0.9);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 25px;
+    width: 350px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: white;
+    pointer-events: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+  }
+  h2 {
+    font-family: "Cairo", sans-serif;
+    color: #f1c40f;
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .google-btn {
+    width: 100%;
+    background-color: white;
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-family: "Cairo", sans-serif;
+    font-size: 16px;
+    transition: 0.2s;
+  }
+  .google-btn:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+  }
+
+  /* --- النوافذ المنبثقة (Modal) العامة --- */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+  }
+  .modal-content {
+    background: rgba(15, 15, 25, 0.95);
+    border: 1px solid #444;
+    border-radius: 20px;
+    width: 800px;
+    max-width: 95%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    animation: modalPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    max-height: 90vh;
+  }
+  @keyframes modalPopIn {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  .modal-header {
+    padding: 20px;
+    background: linear-gradient(90deg, #2c3e50, #000);
+    border-bottom: 3px solid #f1c40f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .close-modal {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .close-modal:hover {
+    color: #ff0000;
+    transform: rotate(90deg);
+  }
+
+  /* --- نافذة الجيش --- */
+  .military-tabs {
+    display: flex;
+    background: #1a1a1a;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 18px;
+    border: none;
+    background: none;
+    color: #888;
+    font-family: "Cairo", sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
+  }
+  .tab-btn:hover {
+    background: #252525;
+    color: white;
+  }
+  .tab-btn.active {
+    color: #f1c40f;
+    border-bottom: 4px solid #f1c40f;
+    background: #2c2c2c;
+  }
+  .military-body {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    color: white;
+  }
+
+  .unit-card {
+    background: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.05),
+      transparent
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+  }
+  .unit-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #f1c40f;
+    transform: translateX(-5px);
+  }
+  .unit-info h3 {
+    margin: 0 0 8px 0;
+    color: #f1c40f;
+    font-size: 20px;
+  }
+  .unit-stats {
+    font-size: 14px;
+    color: #ccc;
+    display: flex;
+    gap: 15px;
+  }
+  .stat-badge {
+    background: #333;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #555;
+  }
+
+  .recruit-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .recruit-input {
+    width: 70px;
+    padding: 8px;
+    background: #000;
+    border: 1px solid #555;
+    color: #f1c40f;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .recruit-btn {
+    background: linear-gradient(180deg, #27ae60, #219150);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: "Cairo";
+    font-weight: bold;
+    box-shadow: 0 4px 0 #1e8449;
+    transition: 0.1s;
+  }
+  .recruit-btn:hover {
+    background: linear-gradient(180deg, #2ecc71, #27ae60);
+  }
+  .recruit-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  /* --- نافذة الهجوم (Attack UI) --- */
+  #attack-modal .modal-header {
+    background: linear-gradient(90deg, #500000, #200000);
+    border-bottom: 3px solid #c0392b;
+  }
+  .attack-header-title {
+    color: #e74c3c !important;
+    text-shadow: 0 0 10px red;
+  }
+  .attack-unit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(100, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 0, 0, 0.1);
+  }
+  .attack-unit-info {
+    text-align: right;
+  }
+  .attack-unit-name {
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .attack-unit-avail {
+    font-size: 12px;
+    color: #aaa;
+  }
+  .war-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(180deg, #c0392b, #922b21);
+    color: white;
+    font-family: "Cairo";
+    font-size: 22px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 -5px 20px rgba(192, 57, 43, 0.4);
+    transition: 0.3s;
+  }
+  .war-btn:hover {
+    background: linear-gradient(180deg, #e74c3c, #c0392b);
+    letter-spacing: 2px;
+  }
+
+  /* --- نافذة التبرع (Donation UI) --- */
+  #donation-modal .modal-header {
+    background: linear-gradient(90deg, #145a32, #1e8449);
+    border-bottom: 3px solid #2ecc71;
+  }
+  .donation-section {
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+  }
+  .donation-label {
+    color: #2ecc71;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .donation-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  .donate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, #27ae60, #145a32);
+    color: white;
+    font-family: "Cairo";
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 -5px 20px rgba(46, 204, 113, 0.4);
+    transition: 0.3s;
+  }
+  .donate-btn:hover {
+    background: linear-gradient(180deg, #2ecc71, #27ae60);
+    letter-spacing: 1px;
+  }
+
+  /* --- نافذة الخيارات (Action Choice) --- */
+  #action-modal .modal-content {
+    width: 400px;
+  }
+  .action-btn-container {
+    padding: 40px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+  .action-choice-btn {
+    flex: 1;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: "Cairo";
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+  }
+  .action-choice-btn.attack {
+    background: rgba(192, 57, 43, 0.3);
+    border-color: #c0392b;
+  }
+  .action-choice-btn.attack:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+  }
+  .action-choice-btn.donate {
+    background: rgba(39, 174, 96, 0.3);
+    border-color: #27ae60;
+  }
+  .action-choice-btn.donate:hover {
+    background: #27ae60;
+    transform: scale(1.05);
+  }
+
+  /* --- نافذة التطوير (Upgrade UI) --- */
+  #upgrade-modal .modal-content {
+    width: 500px;
+    border-color: #3498db;
+  }
+  #upgrade-modal .modal-header {
+    background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 200% 200%;
+    animation: gradientBG 5s ease infinite;
+  }
+  @keyframes gradientBG {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  .upgrade-details {
+    padding: 30px;
+    text-align: center;
+    color: white;
+  }
+  .lvl-badge {
+    font-size: 40px;
+    color: #f1c40f;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .resource-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 18px;
+  }
+  .res-name {
+    color: #aaa;
+  }
+  .res-val {
+    font-weight: bold;
+  }
+  .res-val.ok {
+    color: #2ecc71;
+  }
+  .res-val.no {
+    color: #e74c3c;
+  }
+  .confirm-upgrade-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #2980b9, #1a5276);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    font-family: "Cairo";
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .confirm-upgrade-btn:hover {
+    background: linear-gradient(180deg, #3498db, #2980b9);
+  }
+  .confirm-upgrade-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    color: #888;
+  }
+
+  /* --- زر تسجيل الخروج و زر البريد --- */
+  .floating-ui-btn {
+    display: none;
+    position: absolute;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 1100;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    border: none;
+    color: white;
+  }
+  .floating-ui-btn:hover {
+    transform: scale(1.15) rotate(10deg);
+  }
+  
+  #logout-btn {
+    bottom: 30px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+  }
+  
+  /* NEW BARID ICON */
+  #barid-btn {
+    bottom: 110px; /* Above logout */
+    background: linear-gradient(135deg, #f39c12, #d35400);
+  }
+
+  /* Badge Style */
+  #mail-badge {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 15px;
+      height: 15px;
+      background-color: #e74c3c;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+  }
+
+  /* Warning Overlay */
+  #attack-warning-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, transparent 50%, rgba(255, 0, 0, 0.6) 100%);
+      z-index: 500;
+      pointer-events: none;
+      animation: pulseWarning 1s infinite;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 100px;
+  }
+  #attack-warning-text {
+      font-size: 50px;
+      color: red;
+      font-weight: bold;
+      text-shadow: 0 0 20px black;
+      background: rgba(0,0,0,0.7);
+      padding: 20px 50px;
+      border-radius: 20px;
+      border: 3px solid red;
+  }
+  @keyframes pulseWarning {
+      0% { opacity: 0.5; box-shadow: inset 0 0 50px red; }
+      50% { opacity: 1; box-shadow: inset 0 0 150px red; }
+      100% { opacity: 0.5; box-shadow: inset 0 0 50px red; }
+  }
+
+  .material-icons {
+    font-size: 28px;
+  }
+
+  /* --- REPORTS MODAL STYLE --- */
+  .report-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #444;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .report-item.win {
+    border-right: 5px solid #2ecc71;
+  }
+  .report-item.loss {
+    border-right: 5px solid #e74c3c;
+  }
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .report-loot {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+    color: #f1c40f;
+  }
+  .report-time {
+    font-size: 12px;
+    color: #888;
+    align-self: flex-end;
+  }
+
+  /* The Windows-style menu for upgrade/recruit */
+  #castle-controls-panel {
+    position: absolute;
+    bottom: 120px; /* Centered bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    display: none; /* Hidden by default */
+    flex-direction: row; /* Horizontal on desktop */
+    gap: 12px;
+    z-index: 1000;
+    pointer-events: auto;
+    animation: slideUp 0.3s ease-out;
+    padding: 15px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+  }
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+  .castle-action-btn {
+    background: rgba(20, 20, 30, 0.9);
+    border: 2px solid #555;
+    border-bottom: 5px solid #f1c40f;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-family: "Cairo";
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: 0.2s;
+  }
+  .castle-action-btn:hover {
+    background: #333;
+    border-color: #f1c40f;
+    transform: translateY(-5px);
+  }
+  .castle-action-btn span {
+    font-size: 32px;
+    color: #f1c40f;
+  }
+
+  /* --- أزرار التحكم للموبايل (Mobile Controls) --- */
+  #mobile-controls {
+    display: none; /* مخفي افتراضياً، يظهر في الموبايل */
+    position: absolute;
+    bottom: 40px;
+    right: 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    pointer-events: auto;
+  }
+
+  .control-row-middle {
+    display: flex;
+    gap: 50px;
+  }
+
+  .m-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    user-select: none;
+    touch-action: manipulation;
+    backdrop-filter: blur(5px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-btn:active {
+    background: rgba(241, 196, 15, 0.5);
+    transform: scale(0.95);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    #castle-controls-panel {
+      bottom: 100px;
+    }
+    .castle-action-btn {
+      padding: 10px 15px;
+      font-size: 14px;
+      min-width: 100px;
+    }
+    .castle-action-btn span {
+      font-size: 24px;
+    }
+  }
+</style>
+  </head>
+  <body>
+    <!-- عناصر الصوت (تم تحديث الروابط لتعمل) -->
+    <!-- موسيقى الخلفية (Epic) - رابط موثوق -->
+    <audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Drum_beat.ogg" loop></audio>
+    <!-- صوت الإنذار - رابط موثوق -->
+    <audio id="alarm-sound" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Sirene_alert.ogg" loop></audio>
+
+    <!-- واجهة التحذير من الهجوم -->
+    <div id="attack-warning-overlay">
+        <div id="attack-warning-text">⚠️ تحذير: القلعة تحت الهجوم! ⚠️</div>
+    </div>
+
+    <!-- شريط المعلومات العلوي -->
+    <nav id="game-navbar">
+      <div class="nav-item">
+        مستوى القلعة<span id="ui-lvl" class="nav-value">1</span>
+      </div>
+      <div class="nav-item">
+        الذهب<span id="ui-gold" class="nav-value">0</span>
+      </div>
+      <div class="nav-item">
+        الخشب<span id="ui-wood" class="nav-value">0</span>
+      </div>
+      <div class="nav-item">
+        الفضة<span id="ui-silver" class="nav-value">0</span>
+      </div>
+      <div class="nav-item">
+        القوة<span id="ui-power" class="nav-value">0</span>
+      </div>
+    </nav>
+<!-- شاشة الدخول -->
+<div id="ui-container">
+  <div id="login-form" class="glass-card">
+    <h2 style="font-size: 40px; text-shadow: 0 0 10px #f1c40f">
+      صراع العروش
+    </h2>
+    <p style="color: #ccc; margin-bottom: 30px">
+      ابنِ إمبراطوريتك، سيطر على المناجم، وحارب اللاعبين!
+    </p>
+    <button id="google-login-btn" class="google-btn">
+      <!-- SVG Google -->
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          fill="#4285F4"
+        />
+        <path
+          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          fill="#34A853"
+        />
+        <path
+          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+          fill="#FBBC05"
+        />
+        <path
+          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+          fill="#EA4335"
+        />
+      </svg>
+      <span>تسجيل الدخول </span>
+    </button>
+  </div>
+</div>
+
+<!-- NEW: القائمة المنبثقة التي تظهر عند الضغط على القلعة -->
+<div id="castle-controls-panel">
+  <button class="castle-action-btn" onclick="openUpgradeModal(); document.getElementById('castle-controls-panel').style.display='none'">
+    <span class="material-icons">foundation</span> تطوير القلعة
+  </button>
+  <button
+    class="castle-action-btn"
+    onclick="militaryModal.style.display='flex'; renderUnits(); document.getElementById('castle-controls-panel').style.display='none'"
+  >
+    <span class="material-icons">security</span> تجنيد الجيش
+  </button>
+  <button class="castle-action-btn" style="border-bottom-color: #e74c3c;" onclick="document.getElementById('castle-controls-panel').style.display='none'">
+     <span class="material-icons" style="color:#e74c3c">close</span> إغلاق
+  </button>
+</div>
+
+<!-- النافذة المنبثقة: الجيش -->
+<div id="military-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2
+        style="
+          margin: 0;
+          color: #f1c40f;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        "
+      >
+        <span class="material-icons">security</span> الثكنات العسكرية
+      </h2>
+      <button class="close-modal" onclick="closeMilitaryModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="military-tabs">
+      <button class="tab-btn active" onclick="switchTab('infantry')">
+        ⚔️ مشاة
+      </button>
+      <button class="tab-btn" onclick="switchTab('archers')">
+        🏹 رماة
+      </button>
+      <button class="tab-btn" onclick="switchTab('cavalry')">
+        🐎 فرسان
+      </button>
+      <button class="tab-btn" onclick="switchTab('siege')">
+        💣 مركبات
+      </button>
+    </div>
+    <div class="military-body" id="units-list"></div>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة: التقارير (Barid) -->
+<div id="reports-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="margin: 0; color: #fff; display: flex; align-items: center; gap: 10px;">
+        <span class="material-icons">mail</span> البريد العسكري
+      </h2>
+      <button class="close-modal" onclick="document.getElementById('reports-modal').style.display='none'">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="military-body" id="reports-list">
+        <p style="text-align: center; color: #888;">جاري تحميل التقارير...</p>
+    </div>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة: الاختيار (هجوم أو تبرع) -->
+<div id="action-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="margin: 0; color: #fff">خيارات التفاعل</h2>
+      <button
+        class="close-modal"
+        onclick="document.getElementById('action-modal').style.display='none'"
+      >
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="action-btn-container">
+      <button class="action-choice-btn attack" onclick="chooseAttack()">
+        <span class="material-icons" style="font-size: 40px">whatshot</span>
+        <span>إعلان الحرب</span>
+      </button>
+      <button class="action-choice-btn donate" onclick="chooseDonate()">
+        <span class="material-icons" style="font-size: 40px"
+          >volunteer_activism</span
+        >
+        <span>تبرع بالموارد</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة: الهجوم -->
+<div id="attack-modal" class="modal">
+  <div class="modal-content" style="border-color: #c0392b">
+    <div class="modal-header">
+      <h2
+        class="attack-header-title"
+        style="margin: 0; display: flex; align-items: center; gap: 10px"
+      >
+        <span class="material-icons">whatshot</span> غرفة الحرب
+      </h2>
+      <button class="close-modal" onclick="closeAttackModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div
+      style="
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        text-align: center;
+      "
+    >
+      <p style="color: #ccc; margin: 0">اختر الجنود للمعركة.</p>
+    </div>
+    <div class="military-body" id="attack-units-list"></div>
+    <div
+      style="
+        padding: 15px;
+        background: #2c0505;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #500;
+      "
+    >
+      <span style="font-weight: bold; color: #aaa">القوة:</span>
+      <span
+        id="attack-total-power"
+        style="
+          font-size: 24px;
+          color: #f1c40f;
+          font-weight: bold;
+          text-shadow: 0 0 10px red;
+        "
+        >0</span
+      >
+    </div>
+    <button class="war-btn" onclick="launchAttack()">إعلان الحرب 🗡️</button>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة: التبرع -->
+<div id="donation-modal" class="modal">
+  <div class="modal-content" style="border-color: #27ae60">
+    <div class="modal-header">
+      <h2
+        style="
+          margin: 0;
+          color: #2ecc71;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        "
+      >
+        <span class="material-icons">volunteer_activism</span> إرسال دعم
+      </h2>
+      <button class="close-modal" onclick="closeDonationModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="military-body" id="donation-body">
+      <!-- الموارد -->
+      <div class="donation-section">
+        <span class="donation-label">💰 الذهب</span>
+        <div class="donation-row">
+          <span
+            id="disp-donate-gold"
+            style="min-width: 60px; text-align: center"
+            >0</span
+          >
+          <input
+            type="range"
+            id="donate-gold"
+            min="0"
+            value="0"
+            style="width: 100%; accent-color: #f1c40f"
+            oninput="document.getElementById('disp-donate-gold').innerText = parseInt(this.value).toLocaleString()"
+          />
+        </div>
+      </div>
+      <div class="donation-section">
+        <span class="donation-label">⚪ الفضة</span>
+        <div class="donation-row">
+          <span
+            id="disp-donate-silver"
+            style="min-width: 60px; text-align: center"
+            >0</span
+          >
+          <input
+            type="range"
+            id="donate-silver"
+            min="0"
+            value="0"
+            style="width: 100%; accent-color: #bdc3c7"
+            oninput="document.getElementById('disp-donate-silver').innerText = parseInt(this.value).toLocaleString()"
+          />
+        </div>
+      </div>
+      <div class="donation-section">
+        <span class="donation-label">🪵 الخشب</span>
+        <div class="donation-row">
+          <span
+            id="disp-donate-wood"
+            style="min-width: 60px; text-align: center"
+            >0</span
+          >
+          <input
+            type="range"
+            id="donate-wood"
+            min="0"
+            value="0"
+            style="width: 100%; accent-color: #d35400"
+            oninput="document.getElementById('disp-donate-wood').innerText = parseInt(this.value).toLocaleString()"
+          />
+        </div>
+      </div>
+
+      <h3
+        style="color: #fff; border-top: 1px solid #444; padding-top: 10px"
+      >
+        إرسال قوات (دعم عسكري)
+      </h3>
+      <div id="donation-units-list"></div>
+    </div>
+    <button class="donate-btn" onclick="sendDonation()">
+      إرسال القافلة 🐪
+    </button>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة: تطوير القلعة -->
+<div id="upgrade-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2
+        style="
+          margin: 0;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        "
+      >
+        <span class="material-icons">foundation</span> تطوير القلعة
+      </h2>
+      <button class="close-modal" onclick="closeUpgradeModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="upgrade-details">
+      <p>ترقية القلعة</p>
+      <span id="upg-next-lvl" class="lvl-badge">Level 2</span>
+      <div id="upg-costs-container"></div>
+      <div
+        class="resource-row"
+        style="
+          margin-top: 20px;
+          border: none;
+          justify-content: center;
+          gap: 10px;
+        "
+      >
+        <span class="material-icons" style="color: #f1c40f">schedule</span>
+        <span>الوقت المطلوب: </span>
+        <span id="upg-time" style="color: #fff">5 دقائق</span>
+      </div>
+      <button
+        id="confirm-upgrade-btn"
+        class="confirm-upgrade-btn"
+        onclick="executeUpgrade()"
+      >
+        تأكيد التطوير
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- زر البريد (NEW) -->
+<button id="barid-btn" class="floating-ui-btn" title="البريد / التقارير" onclick="openReportsModal()">
+  <span class="material-icons">mail</span>
+  <span id="mail-badge"></span>
+</button>
+
+<!-- زر تسجيل الخروج -->
+<button id="logout-btn" class="floating-ui-btn" title="تسجيل الخروج">
+  <span class="material-icons">logout</span>
+</button>
+
+<!-- أزرار التحكم (MOBILE CONTROLS) -->
+<div id="mobile-controls">
+  <div class="m-btn" id="m-up">
+    <span class="material-icons">arrow_upward</span>
+  </div>
+  <div class="control-row-middle">
+    <div class="m-btn" id="m-left">
+      <span class="material-icons">arrow_back</span>
+    </div>
+    <div class="m-btn" id="m-right">
+      <span class="material-icons">arrow_forward</span>
+    </div>
+  </div>
+  <div class="m-btn" id="m-down">
+    <span class="material-icons">arrow_downward</span>
+  </div>
+</div>
+
+<!-- استيراد المكتبات -->
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+      "firebase/auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js",
+      "firebase/firestore": "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
+    }
+  }
+</script>
+
+<!-- الكود البرمجي الرئيسي -->
+<script type="module">
+  import { initializeApp } from "firebase/app";
+  import {
+    getAuth,
+    signInWithPopup,
+    GoogleAuthProvider,
+    signOut,
+    onAuthStateChanged,
+  } from "firebase/auth";
+  import {
+    initializeFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    addDoc,
+    deleteDoc,
+    increment,
+    onSnapshot,
+    persistentLocalCache,
+    collection,
+    query,
+    orderBy,
+    limit,
+    getDocs,
+    where
+  } from "firebase/firestore";
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+  // --- 1. إعدادات وثوابت اللعبة ---
+  const MINING_DURATION_MS = 1 * 60 * 1000;
+  const REWARD_GOLD = 500000;
+  const REWARD_SILVER = 1000000;
+  const REWARD_WOOD = 2000000;
+  const BASE_UPGRADE_COST = 1000000;
+  const BASE_UPGRADE_TIME_MIN = 5;
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAdCRJlitQVOahuRb6qdHVYUtJocYNLWjI",
+    authDomain: "game-of-throns-1b771.firebaseapp.com",
+    projectId: "game-of-throns-1b771",
+    storageBucket: "game-of-throns-1b771.firebasestorage.app",
+    messagingSenderId: "680806420550",
+    appId: "1:680806420550:web:67293ce47187ba9bfb3a47",
+    measurementId: "G-0XTP3RZ5SR",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = initializeFirestore(app, {
+    localCache: persistentLocalCache({
+      tabManager: persistentLocalCache.OWN_TAB,
+    }),
+  });
+
+  // عناصر الواجهة
+  const loginBtn = document.getElementById("google-login-btn");
+  const logoutBtn = document.getElementById("logout-btn");
+  const baridBtn = document.getElementById("barid-btn");
+  const loginForm = document.getElementById("login-form");
+  const navbar = document.getElementById("game-navbar");
+  const mobileControls = document.getElementById("mobile-controls");
+  const castleControlsPanel = document.getElementById(
+    "castle-controls-panel"
+  );
+  
+  // Audio Elements
+  const bgMusic = document.getElementById('bg-music');
+  const alarmSound = document.getElementById('alarm-sound');
+  const warningOverlay = document.getElementById('attack-warning-overlay');
+  const mailBadge = document.getElementById('mail-badge');
+
+  const uiGold = document.getElementById("ui-gold");
+  const uiSilver = document.getElementById("ui-silver");
+  const uiPower = document.getElementById("ui-power");
+  const uiLvl = document.getElementById("ui-lvl");
+  const uiWood = document.getElementById("ui-wood");
+
+  let currentUser = null;
+  let userDocData = null;
+
+  const otherCastles = {};
+  let myCastleMesh = null;
+
+  // متغيرات الهجوم والتفاعل
+  let targetEnemyId = null;
+
+  // إدارة النوافذ
+  window.militaryModal = document.getElementById("military-modal");
+  window.attackModal = document.getElementById("attack-modal");
+  window.upgradeModal = document.getElementById("upgrade-modal");
+  window.actionModal = document.getElementById("action-modal");
+  window.donationModal = document.getElementById("donation-modal");
+  window.reportsModal = document.getElementById("reports-modal");
+
+  window.closeMilitaryModal = () => {
+    militaryModal.style.display = "none";
+  };
+  window.closeAttackModal = () => {
+    attackModal.style.display = "none";
+    targetEnemyId = null;
+  };
+  window.closeUpgradeModal = () => {
+    upgradeModal.style.display = "none";
+  };
+  window.closeDonationModal = () => {
+    donationModal.style.display = "none";
+    targetEnemyId = null;
+  };
+
+  // بيانات الوحدات
+  const UNIT_DATA = {
+    infantry: {
+      name: "مشاة",
+      baseAtk: 5,
+      baseDef: 10,
+      costGold: 100,
+      costSilver: 50,
+    },
+    archers: {
+      name: "رماة",
+      baseAtk: 15,
+      baseDef: 5,
+      costGold: 150,
+      costSilver: 100,
+    },
+    cavalry: {
+      name: "فرسان",
+      baseAtk: 25,
+      baseDef: 15,
+      costGold: 300,
+      costSilver: 200,
+    },
+    siege: {
+      name: "مركبات",
+      baseAtk: 50,
+      baseDef: 30,
+      costGold: 1000,
+      costSilver: 800,
+    },
+  };
+
+  let currentTab = "infantry";
+
+  // --- 2. دوال المنطق العسكري والتجنيد ---
+
+  window.switchTab = (tabName) => {
+    currentTab = tabName;
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((btn) => btn.classList.remove("active"));
+    event.target.classList.add("active");
+    renderUnits();
+  };
+
+  window.renderUnits = () => {
+    const container = document.getElementById("units-list");
+    container.innerHTML = "";
+    if (!userDocData) return;
+    const castleLevel = userDocData.rank || 1;
+    const unitTypeData = UNIT_DATA[currentTab];
+    const myUnits = userDocData.units || {};
+
+    for (let i = 1; i <= castleLevel; i++) {
+      const levelMultiplier = Math.pow(1.2, i - 1);
+      const atk = Math.round(unitTypeData.baseAtk * levelMultiplier * i);
+      const def = Math.round(unitTypeData.baseDef * levelMultiplier * i);
+      const costG = Math.round(unitTypeData.costGold * levelMultiplier);
+      const costS = Math.round(unitTypeData.costSilver * levelMultiplier);
+      const power = atk + def;
+
+      const unitKey = `${currentTab}_${i}`;
+      const ownedCount = myUnits[unitKey] || 0;
+
+      const div = document.createElement("div");
+      div.className = "unit-card";
+      div.innerHTML = `
+            <div class="unit-info">
+                <h3>${unitTypeData.name} - مستوى ${i} <small style="font-size:12px; color:#aaa;">(تملك: ${ownedCount})</small></h3>
+                <div class="unit-stats">
+                    <span class="stat-badge" style="color:#e74c3c">⚔️ ${atk}</span>
+                    <span class="stat-badge" style="color:#3498db">🛡️ ${def}</span>
+                    <span class="stat-badge" style="color:#f1c40f">⚡ ${power}</span>
+                </div>
+                <div style="font-size:11px; margin-top:5px; color:#aaa;">
+                    تكلفة: ${costG} ذهب | ${costS} فضة
+                </div>
+            </div>
+            <div class="recruit-actions">
+                <input type="number" min="1" value="1" id="qty-${currentTab}-${i}" class="recruit-input">
+                <button class="recruit-btn" onclick="recruitUnit('${currentTab}', ${i}, ${costG}, ${costS}, ${power})">تجنيد</button>
+            </div>
+        `;
+      container.appendChild(div);
+    }
+  };
+
+  window.recruitUnit = (type, level, costG, costS, powerPerUnit) => {
+    if (!currentUser) return;
+    const qtyInput = document.getElementById(`qty-${type}-${level}`);
+    const qty = parseInt(qtyInput.value);
+    if (qty <= 0) return alert("العدد غير صحيح");
+    const totalGold = costG * qty;
+    const totalSilver = costS * qty;
+    const totalPower = powerPerUnit * qty;
+
+    if (userDocData.gold < totalGold || userDocData.silver < totalSilver) {
+      return alert("لا يوجد موارد كافية!");
+    }
+
+    if (
+      confirm(
+        `تجنيد ${qty} من ${UNIT_DATA[type].name} مستوى ${level}؟\nالتكلفة: ${totalGold} ذهب و ${totalSilver} فضة`
+      )
+    ) {
+      const userRef = doc(db, "users", currentUser.uid);
+      const unitKey = `units.${type}_${level}`;
+
+      updateDoc(userRef, {
+        gold: increment(-totalGold),
+        silver: increment(-totalSilver),
+        power: increment(totalPower),
+        [unitKey]: increment(qty),
+      })
+        .then(() =>
+          alert(`تم تجنيد القوات بنجاح! زادت قوتك بمقدار ${totalPower}`)
+        )
+        .catch((err) => alert("خطأ: " + err.message));
+    }
+  };
+
+  // --- 3. منطق التفاعل (هجوم / تبرع) ---
+
+  // يفتح نافذة الاختيار
+  window.openActionMenu = (enemyId) => {
+    targetEnemyId = enemyId;
+    actionModal.style.display = "flex";
+  };
+
+  window.chooseAttack = () => {
+    actionModal.style.display = "none";
+    openAttackWindow(targetEnemyId);
+  };
+
+  window.chooseDonate = () => {
+    actionModal.style.display = "none";
+    openDonationWindow(targetEnemyId);
+  };
+
+  // --- الهجوم ---
+  window.openAttackWindow = (enemyId) => {
+    const container = document.getElementById("attack-units-list");
+    container.innerHTML = "";
+
+    if (!userDocData.units || Object.keys(userDocData.units).length === 0) {
+      container.innerHTML =
+        "<p style='text-align:center; color:#e74c3c;'>ليس لديك قوات! اذهب للثكنات وجند جيشاً.</p>";
+      attackModal.style.display = "flex";
+      return;
+    }
+
+    let hasAnyUnit = false;
+    for (const [key, count] of Object.entries(userDocData.units)) {
+      if (count > 0) {
+        hasAnyUnit = true;
+        const [type, levelStr] = key.split("_");
+        const level = parseInt(levelStr);
+        const uData = UNIT_DATA[type];
+
+        const levelMultiplier = Math.pow(1.2, level - 1);
+        const atk = Math.round(uData.baseAtk * levelMultiplier * level);
+        const def = Math.round(uData.baseDef * levelMultiplier * level);
+        const unitPower = atk + def;
+
+        const div = document.createElement("div");
+        div.className = "attack-unit-row";
+        div.innerHTML = `
+                  <div class="attack-unit-info">
+                      <div class="attack-unit-name">${uData.name} - LVL ${level}</div>
+                      <div class="attack-unit-avail">متاح: ${count} | قوة: ${unitPower}</div>
+                  </div>
+                  <div style="display:flex; flex-direction: column; align-items:flex-end; gap:5px; min-width: 120px;">
+                      <span id="disp-${key}" style="color: #fff; font-weight: bold; font-size: 18px;">0</span>
+                      <input type="range" 
+                             id="atk-qty-${key}" 
+                             min="0" max="${count}" value="0"
+                             style="width: 100%; accent-color: #c0392b; cursor: pointer;"
+                             data-power="${unitPower}"
+                             data-unitkey="${key}"
+                             oninput="document.getElementById('disp-${key}').innerText = this.value; calculateTotalAttackPower()">
+                  </div>
+              `;
+        container.appendChild(div);
+      }
+    }
+
+    if (!hasAnyUnit)
+      container.innerHTML =
+        "<p style='text-align:center; color:#e74c3c;'>كل قواتك في مهام أخرى أو عددها صفر.</p>";
+
+    document.getElementById("attack-total-power").innerText = "0";
+    attackModal.style.display = "flex";
+  };
+
+  window.calculateTotalAttackPower = () => {
+    let total = 0;
+    const inputs = document.querySelectorAll('[id^="atk-qty-"]');
+    inputs.forEach((inp) => {
+      const val = parseInt(inp.value) || 0;
+      const pow = parseInt(inp.getAttribute("data-power")) || 0;
+      total += val * pow;
+    });
+    document.getElementById("attack-total-power").innerText = total;
+  };
+
+  window.launchAttack = async () => {
+    if (!targetEnemyId) return;
+    const inputs = document.querySelectorAll('[id^="atk-qty-"]');
+    let totalPower = 0;
+    let totalSoldiers = 0;
+    const unitsPayload = {};
+
+    inputs.forEach((inp) => {
+      const val = parseInt(inp.value) || 0;
+      if (val > 0) {
+        const pow = parseInt(inp.getAttribute("data-power")) || 0;
+        const uKey = inp.getAttribute("data-unitkey");
+        totalPower += val * pow;
+        totalSoldiers += val;
+        unitsPayload[uKey] = val;
+      }
+    });
+
+    if (totalSoldiers === 0) {
+      alert("يجب عليك اختيار جندي واحد على الأقل!");
+      return;
+    }
+
+    if (
+      confirm(
+        `هل أنت متأكد من شن الحرب؟\nعدد الجنود: ${totalSoldiers}\nالقوة الإجمالية: ${totalPower}`
+      )
+    ) {
+      const enemyIdToAttack = targetEnemyId;
+      closeAttackModal();
+      const enemyCastle = otherCastles[enemyIdToAttack];
+
+      if (!myCastleMesh && currentUser && otherCastles[currentUser.uid]) {
+        myCastleMesh = otherCastles[currentUser.uid];
+      }
+
+      // Sync Attack: Add to active_attacks collection so enemy gets warned
+      let attackDocId = null;
+      try {
+          const docRef = await addDoc(collection(db, "attacks"), {
+              attackerId: currentUser.uid,
+              targetId: enemyIdToAttack,
+              timestamp: Date.now(),
+              status: "active"
+          });
+          attackDocId = docRef.id;
+      } catch(e) { console.error("Error creating attack doc", e); }
+
+
+      if (myCastleMesh && enemyCastle) {
+        // لون الجيش أحمر للحرب
+        spawnWarArmy(
+          myCastleMesh.position,
+          enemyCastle.position,
+          totalPower,
+          enemyIdToAttack,
+          0xff0000,
+          "ATTACK",
+          unitsPayload,
+          attackDocId
+        );
+      } else {
+        alert("حدث خطأ في تحديد موقع القلاع.");
+      }
+    }
+  };
+
+  // --- التبرع ---
+  window.openDonationWindow = (friendId) => {
+    if (!userDocData) return;
+
+    // إعداد موارد
+    const gInput = document.getElementById("donate-gold");
+    const sInput = document.getElementById("donate-silver");
+    const wInput = document.getElementById("donate-wood");
+
+    gInput.max = userDocData.gold || 0;
+    gInput.value = 0;
+    document.getElementById("disp-donate-gold").innerText = "0";
+    sInput.max = userDocData.silver || 0;
+    sInput.value = 0;
+    document.getElementById("disp-donate-silver").innerText = "0";
+    wInput.max = userDocData.wood || 0;
+    wInput.value = 0;
+    document.getElementById("disp-donate-wood").innerText = "0";
+
+    // إعداد الوحدات
+    const container = document.getElementById("donation-units-list");
+    container.innerHTML = "";
+    for (const [key, count] of Object.entries(userDocData.units || {})) {
+      if (count > 0) {
+        const [type, levelStr] = key.split("_");
+        const div = document.createElement("div");
+        div.style.marginBottom = "10px";
+        div.innerHTML = `
+                  <div style="display:flex; justify-content:space-between; color:#ddd; font-size:14px;">
+                      <span>${UNIT_DATA[type].name} (Lvl ${levelStr})</span>
+                      <span>متاح: ${count}</span>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center;">
+                      <span id="disp-don-unit-${key}" style="min-width:30px; font-weight:bold;">0</span>
+                      <input type="range" class="donate-unit-input" id="don-unit-${key}" data-key="${key}" min="0" max="${count}" value="0" style="width:100%; accent-color:#2ecc71;" 
+                      oninput="document.getElementById('disp-don-unit-${key}').innerText = this.value">
+                  </div>
+              `;
+        container.appendChild(div);
+      }
+    }
+
+    donationModal.style.display = "flex";
+  };
+
+  window.sendDonation = () => {
+    if (!targetEnemyId) return;
+
+    const goldAmt =
+      parseInt(document.getElementById("donate-gold").value) || 0;
+    const silverAmt =
+      parseInt(document.getElementById("donate-silver").value) || 0;
+    const woodAmt =
+      parseInt(document.getElementById("donate-wood").value) || 0;
+
+    const unitInputs = document.querySelectorAll(".donate-unit-input");
+    const unitsToSend = {};
+    let totalUnits = 0;
+
+    unitInputs.forEach((inp) => {
+      const val = parseInt(inp.value) || 0;
+      if (val > 0) {
+        unitsToSend[inp.dataset.key] = val;
+        totalUnits += val;
+      }
+    });
+
+    if (
+      goldAmt === 0 &&
+      silverAmt === 0 &&
+      woodAmt === 0 &&
+      totalUnits === 0
+    ) {
+      alert("يجب اختيار شيء لإرساله!");
+      return;
+    }
+
+    if (confirm("هل أنت متأكد من إرسال هذه الموارد والقوات كدعم؟")) {
+      const friendId = targetEnemyId;
+      closeDonationModal();
+
+      // خصم من المرسل
+      const myUpdate = {
+        gold: increment(-goldAmt),
+        silver: increment(-silverAmt),
+        wood: increment(-woodAmt),
+      };
+      for (const k in unitsToSend) {
+        myUpdate[`units.${k}`] = increment(-unitsToSend[k]);
+        // خصم القوة أيضاً (تقريبي)
+        // يمكن تحسينها لاحقاً لحساب القوة المخصومة بدقة
+      }
+      updateDoc(doc(db, "users", currentUser.uid), myUpdate);
+
+      // إضافة للمستقبل
+      const friendUpdate = {
+        gold: increment(goldAmt),
+        silver: increment(silverAmt),
+        wood: increment(woodAmt),
+      };
+      for (const k in unitsToSend) {
+        friendUpdate[`units.${k}`] = increment(unitsToSend[k]);
+        // إضافة القوة للمستقبل
+      }
+      updateDoc(doc(db, "users", friendId), friendUpdate);
+
+      // تشغيل الأنيميشن (لون أخضر)
+      const enemyCastle = otherCastles[friendId];
+      if (myCastleMesh && enemyCastle) {
+        spawnWarArmy(
+          myCastleMesh.position,
+          enemyCastle.position,
+          0,
+          friendId,
+          0x2ecc71,
+          "DONATE"
+        );
+      }
+
+      alert("تم إرسال القافلة بنجاح!");
+    }
+  };
+
+  // --- 4. أنيميشن الحرب والجيش ---
+  const activeArmies = [];
+
+  function createSoldierModel(colorHex) {
+    const soldier = new THREE.Group();
+    const metalMat = new THREE.MeshStandardMaterial({
+      color: 0x7f8c8d,
+      roughness: 0.5,
+    });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xffcd94 });
+    const armorMat = new THREE.MeshStandardMaterial({ color: colorHex });
+
+    const legGeo = new THREE.BoxGeometry(3, 10, 3);
+    const lLeg = new THREE.Mesh(legGeo, metalMat);
+    lLeg.position.set(-2, 5, 0);
+    const rLeg = new THREE.Mesh(legGeo, metalMat);
+    rLeg.position.set(2, 5, 0);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 5), armorMat);
+    body.position.y = 15;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(6, 6, 6), skinMat);
+    head.position.y = 23;
+    const helmet = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 7), metalMat);
+    helmet.position.y = 26;
+    const armGeo = new THREE.BoxGeometry(3, 9, 3);
+    const rArm = new THREE.Mesh(armGeo, armorMat);
+    rArm.position.set(6.5, 15, 0);
+    const lArm = new THREE.Mesh(armGeo, armorMat);
+    lArm.position.set(-6.5, 15, 0);
+    const spear = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.5, 0.5, 30),
+      new THREE.MeshStandardMaterial({ color: 0x5c4033 })
+    );
+    spear.rotation.x = Math.PI / 2;
+    spear.position.set(6.5, 15, 10);
+
+    soldier.add(lLeg, rLeg, body, head, helmet, rArm, lArm, spear);
+    soldier.scale.set(5, 5, 5);
+    return soldier;
+  }
+
+  function spawnWarArmy(
+    startPos,
+    endPos,
+    attackPower,
+    targetId,
+    colorHex,
+    type,
+    unitsPayload = null,
+    attackDocId = null
+  ) {
+    const points = [];
+    const height = 100;
+    points.push(new THREE.Vector3(startPos.x, height, startPos.z));
+    points.push(new THREE.Vector3(endPos.x, height, endPos.z));
+
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+    const lineMat = new THREE.LineBasicMaterial({
+      color: colorHex,
+      linewidth: 3,
+    });
+    const visualLine = new THREE.Line(lineGeo, lineMat);
+    scene.add(visualLine);
+
+    const armyGroup = new THREE.Group();
+    const offsets = [
+      { x: 0, z: 0 },
+      { x: -60, z: 60 },
+      { x: 60, z: 60 },
+      { x: -120, z: 120 },
+      { x: 120, z: 120 },
+    ];
+
+    offsets.forEach((offset) => {
+      const soldier = createSoldierModel(colorHex);
+      soldier.position.set(offset.x, 0, offset.z);
+      armyGroup.add(soldier);
+    });
+
+    // العلم
+    const pole = new THREE.Mesh(
+      new THREE.CylinderGeometry(3, 3, 150),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    pole.position.set(0, 75, -20);
+    const flag = new THREE.Mesh(
+      new THREE.PlaneGeometry(80, 60),
+      new THREE.MeshBasicMaterial({
+        color: colorHex,
+        side: THREE.DoubleSide,
+      })
+    );
+    flag.position.set(40, 130, -20);
+    armyGroup.add(pole);
+    armyGroup.add(flag);
+
+    armyGroup.position.copy(startPos);
+    armyGroup.position.y += 10;
+    armyGroup.lookAt(endPos.x, armyGroup.position.y, endPos.z);
+    scene.add(armyGroup);
+
+    const dist = startPos.distanceTo(endPos);
+    const minSeconds = 15;
+    const fps = 60;
+    const minFrames = minSeconds * fps;
+    const unitsPerFrame = 60;
+    let totalFrames = dist / unitsPerFrame;
+    if (totalFrames < minFrames) totalFrames = minFrames;
+    const finalSpeed = 1 / totalFrames;
+
+    activeArmies.push({
+      mesh: armyGroup,
+      line: visualLine,
+      start: startPos.clone(),
+      end: endPos.clone(),
+      progress: 0,
+      speed: finalSpeed,
+      power: attackPower,
+      targetId: targetId,
+      type: type, // 'ATTACK' or 'DONATE'
+      unitsPayload: unitsPayload,
+      attackDocId: attackDocId
+    });
+  }
+
+  // --- NEW: War Logic & Report Saving ---
+  async function resolveBattle(army) {
+    // Clear attack notification doc if exists
+    if (army.attackDocId) {
+        try { deleteDoc(doc(db, "attacks", army.attackDocId)); } catch(e){}
+    }
+
+    if (army.type === "DONATE") {
+      return;
+    }
+    try {
+      const enemyRef = doc(db, "users", army.targetId);
+      const enemySnap = await getDoc(enemyRef);
+
+      if (enemySnap.exists()) {
+        const enemyData = enemySnap.data();
+        const enemyPower = enemyData.power || 0;
+        const myPower = army.power;
+        const enemyName = enemyData.username || "قلعة مجهولة";
+        const myName = currentUser.displayName || "Unknown Attacker"; 
+
+        if (myPower > enemyPower) {
+          // --- ATTACKER WINS ---
+          const lootGold = Math.floor((enemyData.gold || 0) * 0.1);
+          const lootSilver = Math.floor((enemyData.silver || 0) * 0.1);
+          const powerLoss = Math.floor(enemyPower * 0.05);
+
+          const myRef = doc(db, "users", currentUser.uid);
+          updateDoc(myRef, {
+            gold: increment(lootGold),
+            silver: increment(lootSilver),
+          });
+
+          updateDoc(enemyRef, {
+            gold: increment(-lootGold),
+            silver: increment(-lootSilver),
+            power: increment(-powerLoss) 
+          });
+
+          await addDoc(collection(db, "users", currentUser.uid, "reports"), {
+            enemyName: enemyName,
+            enemyId: army.targetId,
+            outcome: "win",
+            myPower: myPower,
+            enemyPower: enemyPower,
+            lootGold: lootGold,
+            lootSilver: lootSilver,
+            timestamp: Date.now()
+          });
+
+          await addDoc(collection(db, "users", army.targetId, "reports"), {
+            enemyName: myName,
+            enemyId: currentUser.uid,
+            outcome: "loss",
+            myPower: enemyPower,
+            enemyPower: myPower,
+            lootGold: lootGold,
+            lootSilver: lootSilver,
+            powerLost: powerLoss,
+            timestamp: Date.now()
+          });
+
+          alert(`🎉 انتصار! \nتم نهب ${lootGold} ذهب و ${lootSilver} فضة.\nتراجعت قوة العدو بمقدار ${powerLoss}.`);
+
+        } else {
+          // --- ATTACKER LOSES (NEW: Lose 15% of forces) ---
+          
+          let lossMsg = "خسرت المعركة!";
+          const myRef = doc(db, "users", currentUser.uid);
+          
+          if (army.unitsPayload) {
+              const updates = {};
+              let lostCountTotal = 0;
+              for (const [uKey, count] of Object.entries(army.unitsPayload)) {
+                  const lossCount = Math.ceil(count * 0.15); // 15% loss
+                  updates[`units.${uKey}`] = increment(-lossCount);
+                  // Approximate power loss update could be added here
+                  lostCountTotal += lossCount;
+              }
+              if (lostCountTotal > 0) {
+                  updateDoc(myRef, updates);
+                  lossMsg += `\nوخسرت ${lostCountTotal} من جنودك (15%).`;
+              }
+          }
+
+          await addDoc(collection(db, "users", currentUser.uid, "reports"), {
+            enemyName: enemyName,
+            enemyId: army.targetId,
+            outcome: "loss",
+            myPower: myPower,
+            enemyPower: enemyPower,
+            lootGold: 0,
+            lootSilver: 0,
+            timestamp: Date.now()
+          });
+          
+           await addDoc(collection(db, "users", army.targetId, "reports"), {
+            enemyName: myName,
+            enemyId: currentUser.uid,
+            outcome: "win",
+            myPower: enemyPower,
+            enemyPower: myPower,
+            lootGold: 0,
+            lootSilver: 0,
+            timestamp: Date.now()
+          });
+
+          alert(`☠️ ${lossMsg} دفاعات العدو كانت أقوى.`);
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // --- NEW: Open Reports Modal ---
+  window.openReportsModal = async () => {
+    if (!currentUser) return;
+    mailBadge.style.display = 'none'; // Hide badge on open
+    document.getElementById('reports-modal').style.display = 'flex';
+    const container = document.getElementById('reports-list');
+    container.innerHTML = "<p style='text-align:center;'>جاري التحميل...</p>";
+
+    try {
+        const reportsRef = collection(db, "users", currentUser.uid, "reports");
+        const q = query(reportsRef, orderBy("timestamp", "desc"), limit(20));
+        const querySnapshot = await getDocs(q);
+        
+        container.innerHTML = "";
+        
+        if (querySnapshot.empty) {
+            container.innerHTML = "<p style='text-align:center; color:#888;'>لا توجد تقارير معارك.</p>";
+            return;
+        }
+
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const isWin = data.outcome === "win";
+            const date = new Date(data.timestamp).toLocaleString("ar-EG");
+            
+            const div = document.createElement("div");
+            div.className = `report-item ${isWin ? 'win' : 'loss'}`;
+            div.innerHTML = `
+                <div class="report-header">
+                    <span style="color: ${isWin ? '#2ecc71' : '#e74c3c'}">${isWin ? 'انتصار 🏆' : 'هزيمة ☠️'}</span>
+                    <span>ضد: ${data.enemyName}</span>
+                </div>
+                <div style="font-size:14px; color:#ccc;">
+                    قوتك: ${data.myPower} | قوة العدو: ${data.enemyPower}
+                </div>
+                ${isWin ? `
+                <div class="report-loot">
+                    <span>💰 +${data.lootGold}</span>
+                    <span>⚪ +${data.lootSilver}</span>
+                </div>` : ''}
+                ${!isWin && data.powerLost ? `
+                <div class="report-loot" style="color: #e74c3c;">
+                   <span>⚠️ خسرت ${data.powerLost} قوة</span>
+                </div>` : ''}
+                <div class="report-time">${date}</div>
+            `;
+            container.appendChild(div);
+        });
+
+    } catch (e) {
+        console.error("Error fetching reports:", e);
+        container.innerHTML = "<p style='text-align:center; color:#e74c3c;'>حدث خطأ في جلب التقارير.</p>";
+    }
+  };
+
+
+  // --- 5. المصادقة والتحكم ---
+  if (loginBtn) {
+    loginBtn.addEventListener("click", () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider).then(() => {
+          // Play Music on login (user interaction)
+          bgMusic.volume = 0.4;
+          bgMusic.play().catch(e => console.log("Audio autoplay blocked"));
+      }).catch((error) =>
+        alert("خطأ في تسجيل الدخول: " + error.message)
+      );
+    });
+  }
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      signOut(auth);
+      bgMusic.pause();
+    });
+  }
+
+  // --- 6. إعداد المشهد (Three.js) ---
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87ceeb);
+  scene.fog = new THREE.Fog(0x87ceeb, 20000, 300000);
+
+  const camera = new THREE.PerspectiveCamera(
+    60,
+    window.innerWidth / window.innerHeight,
+    10,
+    500000
+  );
+  camera.position.set(0, 10000, 0);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    powerPreference: "high-performance",
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.enableZoom = true;
+  controls.enablePan = true;
+  controls.maxPolarAngle = Math.PI / 2;
+  controls.minDistance = 200;
+  controls.maxDistance = 200000;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  const sun = new THREE.DirectionalLight(0xfff5e6, 1.5);
+  sun.position.set(20000, 40000, 20000);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 4096;
+  sun.shadow.mapSize.height = 4096;
+  sun.shadow.camera.left = -50000;
+  sun.shadow.camera.right = 50000;
+  sun.shadow.camera.top = 50000;
+  sun.shadow.camera.bottom = -50000;
+  sun.shadow.bias = -0.0005;
+  scene.add(sun);
+
+  // --- 7. البيئة (Terrain) ---
+  const mapSize = 400000;
+  const terrainGeo = new THREE.PlaneGeometry(mapSize, mapSize, 250, 250);
+  terrainGeo.rotateX(-Math.PI / 2);
+  const pos = terrainGeo.attributes.position;
+  const colors = [];
+  const cGrass = new THREE.Color(0x3d5a2d);
+
+  for (let i = 0; i < pos.count; i++) {
+    let h = 0;
+    pos.setY(i, h);
+    let finalCol = cGrass.clone();
+    finalCol.offsetHSL(0, 0, (Math.random() - 0.5) * 0.05);
+    colors.push(finalCol.r, finalCol.g, finalCol.b);
+  }
+  terrainGeo.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(colors, 3)
+  );
+  terrainGeo.computeVertexNormals();
+  const terrain = new THREE.Mesh(
+    terrainGeo,
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })
+  );
+  terrain.receiveShadow = true;
+  scene.add(terrain);
+
+  // --- تعريف المواد ---
+  const mineWoodMat = new THREE.MeshStandardMaterial({ color: 0x5c4033 });
+  const sandStoneMat = new THREE.MeshStandardMaterial({
+    color: 0xe5d3b3,
+    roughness: 0.9,
+  });
+  const darkStoneMat = new THREE.MeshStandardMaterial({
+    color: 0x8b7e66,
+    roughness: 1.0,
+  });
+  const roofMat = new THREE.MeshStandardMaterial({
+    color: 0xc2a67e,
+    roughness: 0.8,
+  });
+  const woodMat = new THREE.MeshStandardMaterial({
+    color: 0xdeb887,
+    roughness: 1.0,
+  });
+
+  // --- 8. الغابات (Forests) ---
+  const forests = [];
+  function createForests() {
+    const pineFoliageGeo = new THREE.ConeGeometry(40, 120, 8);
+    const pineTrunkGeo = new THREE.CylinderGeometry(10, 15, 40, 6);
+    pineFoliageGeo.translate(0, 80, 0);
+    pineTrunkGeo.translate(0, 20, 0);
+
+    const oakFoliageGeo = new THREE.DodecahedronGeometry(50);
+    const oakTrunkGeo = new THREE.CylinderGeometry(12, 18, 50, 6);
+    oakFoliageGeo.translate(0, 70, 0);
+    oakTrunkGeo.translate(0, 25, 0);
+
+    const trunkMat = new THREE.MeshStandardMaterial({
+      color: 0x5c4033,
+      roughness: 1.0,
+    });
+    const pineMat = new THREE.MeshStandardMaterial({
+      color: 0x2d4c1e,
+      roughness: 0.8,
+    });
+    const oakMat = new THREE.MeshStandardMaterial({
+      color: 0x4ca64c,
+      roughness: 0.8,
+    });
+
+    const numberOfClusters = 200;
+    const treesPerCluster = 50;
+    const maxTrees = numberOfClusters * treesPerCluster;
+
+    const pineMesh = new THREE.InstancedMesh(
+      pineFoliageGeo,
+      pineMat,
+      maxTrees
+    );
+    const pineTrunkMesh = new THREE.InstancedMesh(
+      pineTrunkGeo,
+      trunkMat,
+      maxTrees
+    );
+    const oakMesh = new THREE.InstancedMesh(
+      oakFoliageGeo,
+      oakMat,
+      maxTrees
+    );
+    const oakTrunkMesh = new THREE.InstancedMesh(
+      oakTrunkGeo,
+      trunkMat,
+      maxTrees
+    );
+
+    pineMesh.castShadow = true;
+    pineMesh.receiveShadow = true;
+    oakMesh.castShadow = true;
+    oakMesh.receiveShadow = true;
+
+    const dummy = new THREE.Object3D();
+    const _color = new THREE.Color();
+    let pIndex = 0,
+      oIndex = 0;
+
+    const hitBoxMat = new THREE.MeshBasicMaterial({ visible: false });
+    const hitBoxGeo = new THREE.CylinderGeometry(400, 400, 200, 16);
+
+    for (let i = 0; i < numberOfClusters; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 5000 + Math.random() * 140000;
+      const cx = Math.cos(angle) * distance;
+      const cz = Math.sin(angle) * distance;
+      const cy = 0;
+
+      const isPine = Math.random() > 0.5;
+
+      const forestGroup = new THREE.Group();
+      forestGroup.position.set(cx, cy, cz);
+      forestGroup.userData = { type: "wood", isForest: true };
+
+      const hitBox = new THREE.Mesh(hitBoxGeo, hitBoxMat);
+      hitBox.position.y = 100;
+      forestGroup.add(hitBox);
+
+      const txtC = document.createElement("canvas");
+      txtC.width = 256;
+      txtC.height = 64;
+      const tCtx = txtC.getContext("2d");
+      tCtx.font = "bold 40px 'Cairo'";
+      tCtx.fillStyle = "#4CAF50";
+      tCtx.textAlign = "center";
+      tCtx.fillText("غابة", 128, 45);
+      const lbl = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: new THREE.CanvasTexture(txtC),
+          transparent: true,
+        })
+      );
+      lbl.position.set(0, 1000, 0);
+      lbl.scale.set(900, 500, 1);
+      forestGroup.add(lbl);
+
+      const iconC = document.createElement("canvas");
+      iconC.width = 64;
+      iconC.height = 64;
+      const iCtx = iconC.getContext("2d");
+      iCtx.beginPath();
+      iCtx.arc(32, 32, 30, 0, Math.PI * 2);
+      iCtx.fillStyle = "rgba(0,0,0,0.5)";
+      iCtx.fill();
+      iCtx.fillStyle = "#fff";
+      iCtx.font = '30px "Material Icons"';
+      iCtx.textAlign = "center";
+      iCtx.textBaseline = "middle";
+      iCtx.fillText("\ue1db", 32, 32);
+      const icon = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: new THREE.CanvasTexture(iconC),
+          transparent: true,
+          depthTest: false,
+        })
+      );
+      icon.position.set(0, 400, 0);
+      icon.scale.set(400, 200, 1);
+      icon.visible = false;
+      icon.userData = { isIcon: true, parentTarget: forestGroup };
+      forestGroup.add(icon);
+      forestGroup.icon = icon;
+
+      scene.add(forestGroup);
+      forests.push(forestGroup);
+
+      const clusterSize = Math.floor(
+        treesPerCluster * (0.8 + Math.random() * 0.4)
+      );
+      for (let j = 0; j < clusterSize; j++) {
+        const offsetA = Math.random() * Math.PI * 2;
+        const offsetR = Math.random() * 600;
+        const x = cx + Math.cos(offsetA) * offsetR;
+        const z = cz + Math.sin(offsetA) * offsetR;
+        const y = -10;
+
+        dummy.position.set(x, y, z);
+        dummy.rotation.y = Math.random() * Math.PI * 2;
+        const s = 0.8 + Math.random() * 0.6;
+        dummy.scale.set(4, 5, s);
+        dummy.updateMatrix();
+
+        if (isPine) {
+          if (pIndex < maxTrees) {
+            pineMesh.setMatrixAt(pIndex, dummy.matrix);
+            pineTrunkMesh.setMatrixAt(pIndex, dummy.matrix);
+            _color.setHex(0x2d4c1e);
+            _color.r += (Math.random() - 0.5) * 0.1;
+            pineMesh.setColorAt(pIndex, _color);
+            pIndex++;
+          }
+        } else {
+          if (oIndex < maxTrees) {
+            oakMesh.setMatrixAt(oIndex, dummy.matrix);
+            oakTrunkMesh.setMatrixAt(oIndex, dummy.matrix);
+            _color.setHex(0x4ca64c);
+            _color.g += (Math.random() - 0.5) * 0.1;
+            if (Math.random() > 0.9) _color.setHex(0xccaa44);
+            oakMesh.setColorAt(oIndex, _color);
+            oIndex++;
+          }
+        }
+      }
+    }
+    pineMesh.count = pIndex;
+    pineTrunkMesh.count = pIndex;
+    oakMesh.count = oIndex;
+    oakTrunkMesh.count = oIndex;
+    scene.add(pineMesh);
+    scene.add(pineTrunkMesh);
+    scene.add(oakMesh);
+    scene.add(oakTrunkMesh);
+  }
+  createForests();
+
+  // --- 9. المناجم (Mines) - شكل بسيط جداً (Simple Shape) ---
+  const mines = [];
+
+  function createMine(x, y, z, rotation, type) {
+    const group = new THREE.Group();
+    group.userData = { type, x, z, isMine: true };
+
+    const oreColor = type === "gold" ? 0xffd700 : 0xc0c0c0;
+    const simpleGeo = new THREE.DodecahedronGeometry(40);
+    const simpleMat = new THREE.MeshStandardMaterial({
+      color: oreColor,
+      roughness: 0.4,
+      metalness: 0.6,
+      flatShading: true,
+    });
+    const mesh = new THREE.Mesh(simpleGeo, simpleMat);
+    mesh.position.y = 20;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+
+    const txtC = document.createElement("canvas");
+    txtC.width = 256;
+    txtC.height = 64;
+    const tCtx = txtC.getContext("2d");
+    tCtx.font = "bold 40px 'Cairo'";
+    tCtx.fillStyle = type === "gold" ? "#ffd700" : "#fff";
+    tCtx.textAlign = "center";
+    tCtx.fillText(type === "gold" ? "منجم ذهب" : "منجم فضة", 128, 45);
+    const lbl = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(txtC),
+        transparent: true,
+      })
+    );
+    lbl.position.set(0, 90, 0);
+    lbl.scale.set(80, 20, 1);
+    group.add(lbl);
+
+    const iconC = document.createElement("canvas");
+    iconC.width = 64;
+    iconC.height = 64;
+    const iCtx = iconC.getContext("2d");
+    iCtx.beginPath();
+    iCtx.arc(32, 32, 30, 0, Math.PI * 2);
+    iCtx.fillStyle = "rgba(0,0,0,0.5)";
+    iCtx.fill();
+    iCtx.fillStyle = "#fff";
+    iCtx.font = '30px "Material Icons"';
+    iCtx.textAlign = "center";
+    iCtx.textBaseline = "middle";
+    iCtx.fillText("\ue558", 32, 32);
+    const icon = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(iconC),
+        transparent: true,
+        depthTest: false,
+      })
+    );
+    icon.position.set(0, 120, 0);
+    icon.scale.set(60, 60, 1);
+    icon.visible = false;
+    icon.userData = { isIcon: true, parentTarget: group };
+    group.add(icon);
+    group.icon = icon;
+
+    group.position.set(x, y + 2, z);
+    group.rotation.y = rotation;
+    group.scale.set(5, 5, 5);
+    scene.add(group);
+    mines.push(group);
+  }
+
+  function spawnMines(type, count) {
+    for (let i = 0; i < count; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const r = 10000 + Math.random() * 180000;
+      const x = Math.cos(theta) * r;
+      const z = Math.sin(theta) * r;
+      const y = 0;
+      createMine(x, y, z, Math.random() * Math.PI * 2, type);
+    }
+  }
+
+  spawnMines("gold", 200);
+  spawnMines("silver", 200);
+
+  // --- 10. نموذج القلعة ---
+  function createCastleModel(level, username, uid) {
+    const castleGroup = new THREE.Group();
+    // تمييز القلعة بـ UID الخاص بالمالك
+    castleGroup.userData = { isCastle: true, uid: uid };
+
+    const baseMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(220, 60, 220),
+      darkStoneMat
+    );
+    baseMesh.position.y = 30;
+    baseMesh.receiveShadow = true;
+    castleGroup.add(baseMesh);
+
+    function createCrenellations(
+      width,
+      depth,
+      yPos,
+      xOffset,
+      zOffset,
+      isRotated
+    ) {
+      const crenGroup = new THREE.Group();
+      const count = Math.floor(width / 15);
+      for (let i = 0; i < count; i++) {
+        const c = new THREE.Mesh(
+          new THREE.BoxGeometry(5, 5, 4),
+          sandStoneMat
+        );
+        const pos = i * 15 - width / 2 + 7.5;
+        if (isRotated) c.position.set(xOffset, yPos, pos + zOffset);
+        else c.position.set(pos + xOffset, yPos, zOffset);
+        crenGroup.add(c);
+      }
+      return crenGroup;
+    }
+
+    function createWall(x, z, w, h, rotY) {
+      const wall = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, 15),
+        sandStoneMat
+      );
+      body.castShadow = true;
+      body.receiveShadow = true;
+      wall.add(body);
+      const walk = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 2, 2, 17),
+        sandStoneMat
+      );
+      walk.position.y = h / 2 + 1;
+      wall.add(walk);
+      wall.add(createCrenellations(w, 15, h / 2 + 4, 0, 6, false));
+      wall.add(createCrenellations(w, 15, h / 2 + 4, 0, -6, false));
+      wall.position.set(x, 60 + h / 2, z);
+      wall.rotation.y = rotY;
+      castleGroup.add(wall);
+    }
+
+    createWall(0, -90, 180, 50, 0);
+    createWall(-90, 0, 180, 50, Math.PI / 2);
+    createWall(90, 0, 180, 50, Math.PI / 2);
+    createWall(-55, 90, 70, 50, 0);
+    createWall(55, 90, 70, 50, 0);
+
+    function createRoundTower(x, z, h, r) {
+      const tGroup = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(r, r, h, 16),
+        sandStoneMat
+      );
+      body.position.y = h / 2;
+      body.castShadow = true;
+      tGroup.add(body);
+      const top = new THREE.Mesh(
+        new THREE.CylinderGeometry(r + 3, r, 10, 16),
+        sandStoneMat
+      );
+      top.position.y = h + 5;
+      tGroup.add(top);
+      const spire = new THREE.Mesh(
+        new THREE.ConeGeometry(r + 4, 25, 16),
+        roofMat
+      );
+      spire.position.y = h + 25;
+      tGroup.add(spire);
+      tGroup.position.set(x, 40, z);
+      castleGroup.add(tGroup);
+    }
+    createRoundTower(-90, -90, 100, 18);
+    createRoundTower(90, -90, 100, 18);
+    createRoundTower(-90, 90, 90, 18);
+    createRoundTower(90, 90, 90, 18);
+
+    const keepGroup = new THREE.Group();
+    const k1 = new THREE.Mesh(
+      new THREE.BoxGeometry(100, 60, 100),
+      sandStoneMat
+    );
+    k1.position.y = 90;
+    keepGroup.add(k1);
+    const k2 = new THREE.Mesh(
+      new THREE.BoxGeometry(80, 40, 80),
+      sandStoneMat
+    );
+    k2.position.y = 140;
+    keepGroup.add(k2);
+    const kSpire = new THREE.Mesh(
+      new THREE.ConeGeometry(22, 20, 16),
+      roofMat
+    );
+    kSpire.position.set(20, 170, 20);
+    keepGroup.add(kSpire);
+    castleGroup.add(keepGroup);
+
+    const stairGroup = new THREE.Group();
+    for (let i = 0; i < 15; i++) {
+      const sH = (i + 1) * (50 / 15);
+      const step = new THREE.Mesh(
+        new THREE.BoxGeometry(40, sH, 4),
+        sandStoneMat
+      );
+      step.position.set(0, sH / 2, 90 + i * 4 - 30 + 20);
+      stairGroup.add(step);
+    }
+    stairGroup.position.y = 30;
+    castleGroup.add(stairGroup);
+
+    const scale = 4 + (level - 1) * 0.5;
+    castleGroup.scale.set(scale, scale * 1.25, scale);
+
+    const signGroup = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.BoxGeometry(10, 80, 5), woodMat);
+    post.position.y = 10;
+    signGroup.add(post);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(90, 50, 8), woodMat);
+    board.position.y = 75;
+    signGroup.add(board);
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#3e2723";
+    ctx.font = "bold 40px 'Arial'";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(username || "لاعب", 128, 40);
+    ctx.font = "bold 30px 'Arial'";
+    ctx.fillText("Lvl " + level, 128, 90);
+    const textMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(80, 40),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(canvas),
+        transparent: true,
+      })
+    );
+    textMesh.position.set(0, 75, 4.6);
+    signGroup.add(textMesh);
+    signGroup.position.set(200, 30, 450);
+    signGroup.rotation.y = -0.2;
+    signGroup.scale.set(2, 2, 2);
+    castleGroup.add(signGroup);
+
+    return castleGroup;
+  }
+
+  // --- 11. إدارة الملف الشخصي والتعدد ---
+  async function handleUserProfile(user) {
+    if (!user) return;
+    const userRef = doc(db, "users", user.uid);
+    try {
+      const userSnap = await getDoc(userRef);
+
+      let spawnX, spawnZ;
+      if (!userSnap.exists() || !userSnap.data().x) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 5000 + Math.random() * 40000;
+        spawnX = Math.cos(angle) * dist;
+        spawnZ = Math.sin(angle) * dist;
+      }
+
+      if (!userSnap.exists()) {
+        await setDoc(userRef, {
+          username: user.displayName,
+          email: user.email,
+          gold: 2000000,
+          silver: 2000000,
+          wood: 500000,
+          power: 100,
+          rank: 1,
+          upgradeEndTime: null,
+          x: spawnX,
+          z: spawnZ,
+          units: {},
+        });
+      } else if (!userSnap.data().x) {
+        await updateDoc(userRef, { x: spawnX, z: spawnZ });
+      }
+
+      // User Stats Listener
+      onSnapshot(userRef, (doc) => {
+        if (doc.exists()) {
+          userDocData = doc.data();
+          uiGold.innerText = userDocData.gold
+            ? userDocData.gold.toLocaleString()
+            : "0";
+          uiSilver.innerText = userDocData.silver
+            ? userDocData.silver.toLocaleString()
+            : "0";
+          uiWood.innerText = userDocData.wood
+            ? userDocData.wood.toLocaleString()
+            : "0";
+          uiPower.innerText = userDocData.power
+            ? userDocData.power.toLocaleString()
+            : "0";
+          uiLvl.innerText = userDocData.rank || 1;
+
+          if (myCastleMesh) {
+            const scale = 4 + (userDocData.rank - 1) * 0.5;
+            myCastleMesh.scale.set(scale, scale * 1.25, scale);
+          }
+        }
+      });
+      
+      // NEW: Listener for Attack Warnings
+      const attacksQuery = query(collection(db, "attacks"), where("targetId", "==", user.uid));
+      onSnapshot(attacksQuery, (snapshot) => {
+          let underAttack = false;
+          snapshot.forEach(doc => {
+             if(doc.data().status === "active") underAttack = true; 
+          });
+
+          if(underAttack) {
+              warningOverlay.style.display = 'flex';
+              alarmSound.play().catch(()=>{});
+              
+              // HIDE AFTER 5 SECONDS (Added as requested)
+              setTimeout(() => {
+                warningOverlay.style.display = 'none';
+              }, 5000);
+
+          } else {
+              warningOverlay.style.display = 'none';
+              alarmSound.pause();
+              alarmSound.currentTime = 0;
+          }
+      });
+
+      // NEW: Listener for Mail Badge
+      const reportsRef = collection(db, "users", user.uid, "reports");
+      const qRep = query(reportsRef, orderBy("timestamp", "desc"), limit(1));
+      onSnapshot(qRep, (snap) => {
+          snap.docChanges().forEach((change) => {
+              if (change.type === "added") {
+                  if (document.getElementById('reports-modal').style.display === 'none') {
+                      mailBadge.style.display = 'block';
+                  }
+              }
+          });
+      });
+
+      initMultiplayer();
+    } catch (error) {
+      console.error("Database Error:", error);
+    }
+  }
+
+  function initMultiplayer() {
+    const usersRef = collection(db, "users");
+    onSnapshot(usersRef, (snapshot) => {
+      snapshot.docChanges().forEach((change) => {
+        const data = change.doc.data();
+        const uid = change.doc.id;
+        if (typeof data.x !== "number" || typeof data.z !== "number")
+          return;
+
+        if (change.type === "added" || change.type === "modified") {
+          if (otherCastles[uid]) scene.remove(otherCastles[uid]);
+          const castle = createCastleModel(
+            data.rank || 1,
+            data.username,
+            uid
+          );
+          castle.position.set(data.x, 0, data.z);
+          scene.add(castle);
+          otherCastles[uid] = castle;
+
+          if (currentUser && uid === currentUser.uid) {
+            myCastleMesh = castle;
+            updateMyCastleIcons(data.x, 600, data.z);
+            if (change.type === "added") {
+              camera.position.set(data.x, 8000, data.z);
+              controls.target.set(data.x, 0, data.z);
+            }
+          }
+        }
+        if (change.type === "removed") {
+          if (otherCastles[uid]) {
+            scene.remove(otherCastles[uid]);
+            delete otherCastles[uid];
+          }
+        }
+      });
+    });
+  }
+
+  // --- 12. شريط التقدم (بدون أيقونات التاج) ---
+  let progressBarSprite;
+
+  function updateMyCastleIcons(x, y, z) {
+    if (progressBarSprite) progressBarSprite.position.set(x, y + 200, z);
+  }
+
+  function createProgressBar() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 32;
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(canvas),
+        transparent: true,
+        depthTest: false,
+      })
+    );
+    sprite.scale.set(200, 25, 1);
+    sprite.position.set(0, -5000, 0);
+    sprite.visible = false;
+    sprite.userData = { isProgressBar: true, canvas: canvas };
+    scene.add(sprite);
+    return sprite;
+  }
+  progressBarSprite = createProgressBar();
+
+  function updateProgressBar(percentage) {
+    if (!progressBarSprite) return;
+    const { canvas } = progressBarSprite.userData;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#333";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00FF00";
+    ctx.fillRect(
+      2,
+      2,
+      canvas.width * Math.min(percentage, 1) - 4,
+      canvas.height - 4
+    );
+    progressBarSprite.material.map.needsUpdate = true;
+  }
+
+  // --- 13. القوافل (Caravans) ---
+  const activeCaravans = [];
+  function spawnCaravan(targetObject) {
+    if (!currentUser || !myCastleMesh)
+      return alert("سجل الدخول أولاً وانتظر ظهور قلعتك!");
+    const startPos = myCastleMesh.position.clone();
+    startPos.y += 30;
+    const caravan = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(20, 15, 30),
+      mineWoodMat
+    );
+    body.position.y = 15;
+    caravan.add(body);
+    caravan.position.copy(startPos);
+    scene.add(caravan);
+
+    const end = new THREE.Vector3(
+      targetObject.position.x,
+      targetObject.position.y,
+      targetObject.position.z
+    );
+    const points = [startPos, end];
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({ color: 0x00ff00 })
+    );
+    scene.add(line);
+
+    activeCaravans.push({
+      mesh: caravan,
+      line,
+      start: startPos,
+      end,
+      progress: 0,
+      speed: 0.002,
+      state: "TO_MINE",
+      targetType: targetObject.userData.type,
+    });
+    targetObject.icon.visible = false;
+  }
+
+  // --- 14. التفاعل (Raycasting and Clicks) ---
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  window.addEventListener("mousedown", (e) => {
+    if (
+      e.target.closest(
+        "#game-navbar, #ui-container, .modal, #logout-btn, #mobile-controls, #castle-controls-panel, #barid-btn"
+      )
+    )
+      return;
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+
+    const allResIcons = [
+      ...mines.map((m) => m.icon).filter((i) => i.visible),
+      ...forests.map((f) => f.icon).filter((i) => i.visible),
+    ];
+    const hitResIcon = raycaster.intersectObjects(allResIcons);
+    if (hitResIcon.length > 0) {
+      spawnCaravan(hitResIcon[0].object.userData.parentTarget);
+      return;
+    }
+
+    const hitMine = raycaster.intersectObjects(mines, true);
+    if (hitMine.length > 0) {
+      let p = hitMine[0].object;
+      while (p.parent && !p.userData.isMine) p = p.parent;
+      mines.forEach((m) => (m.icon.visible = false));
+      forests.forEach((f) => (f.icon.visible = false));
+      p.icon.visible = true;
+      // Hide panel if clicking on mine
+      castleControlsPanel.style.display = 'none';
+      return;
+    }
+
+    const hitForest = raycaster.intersectObjects(forests, true);
+    if (hitForest.length > 0) {
+      let p = hitForest[0].object;
+      while (p.parent && !p.userData.isForest) p = p.parent;
+      mines.forEach((m) => (m.icon.visible = false));
+      forests.forEach((f) => (f.icon.visible = false));
+      p.icon.visible = true;
+      // Hide panel if clicking on forest
+      castleControlsPanel.style.display = 'none';
+      return;
+    }
+
+    const castleIntersect = raycaster.intersectObjects(
+      Object.values(otherCastles),
+      true
+    );
+    if (castleIntersect.length > 0) {
+      let target = castleIntersect[0].object;
+      while (target.parent && !target.userData.isCastle)
+        target = target.parent;
+
+      if (target.userData.isCastle) {
+        // IF I CLICK MY OWN CASTLE
+        if (currentUser && target.userData.uid === currentUser.uid) {
+           // Show the menu
+           castleControlsPanel.style.display = 'flex';
+        } 
+        // IF I CLICK ENEMY CASTLE
+        else if (currentUser && target.userData.uid !== currentUser.uid) {
+          // Hide my panel if open
+          castleControlsPanel.style.display = 'none';
+          // Open action menu
+          openActionMenu(target.userData.uid);
+        }
+      }
+      return;
+    }
+
+    // Clicked on empty space/terrain -> Hide everything
+    mines.forEach((m) => (m.icon.visible = false));
+    forests.forEach((f) => (f.icon.visible = false));
+    castleControlsPanel.style.display = 'none';
+  });
+
+  // --- 15. منطق نافذة التطوير الجديد ---
+
+  window.openUpgradeModal = () => {
+    if (!currentUser || !userDocData) return;
+    if (userDocData.upgradeEndTime) {
+      alert("القلعة قيد التطوير بالفعل!");
+      return;
+    }
+
+    const lvl = userDocData.rank || 1;
+    const nextLvl = lvl + 1;
+    const cost = BASE_UPGRADE_COST * Math.pow(3, lvl - 1);
+    let woodCost = 0;
+    if (lvl >= 10) woodCost = 2000000 * Math.pow(3, lvl - 10);
+
+    document.getElementById(
+      "upg-next-lvl"
+    ).innerText = `Level ${lvl} ➔ Level ${nextLvl}`;
+    document.getElementById("upg-time").innerText = `${
+      BASE_UPGRADE_TIME_MIN * lvl
+    } دقيقة`;
+
+    const container = document.getElementById("upg-costs-container");
+    container.innerHTML = "";
+
+    const goldClass = userDocData.gold >= cost ? "ok" : "no";
+    const silverClass = userDocData.silver >= cost ? "ok" : "no";
+
+    container.innerHTML += `
+        <div class="resource-row"><span class="res-name">الذهب:</span><span class="res-val ${goldClass}">${cost.toLocaleString()}</span></div>
+        <div class="resource-row"><span class="res-name">الفضة:</span><span class="res-val ${silverClass}">${cost.toLocaleString()}</span></div>
+      `;
+
+    if (woodCost > 0) {
+      const woodClass = userDocData.wood >= woodCost ? "ok" : "no";
+      container.innerHTML += `<div class="resource-row"><span class="res-name">الخشب:</span><span class="res-val ${woodClass}">${woodCost.toLocaleString()}</span></div>`;
+    }
+
+    const btn = document.getElementById("confirm-upgrade-btn");
+    if (
+      userDocData.gold < cost ||
+      userDocData.silver < cost ||
+      userDocData.wood < woodCost
+    ) {
+      btn.disabled = true;
+      btn.innerText = "موارد غير كافية ❌";
+    } else {
+      btn.disabled = false;
+      btn.innerText = "تأكيد التطوير وبدء البناء ✅";
+      btn.onclick = () => executeUpgrade(cost, woodCost, lvl);
+    }
+
+    upgradeModal.style.display = "flex";
+  };
+
+  window.executeUpgrade = (cost, woodCost, lvl) => {
+    updateDoc(doc(db, "users", currentUser.uid), {
+      gold: increment(-cost),
+      silver: increment(-cost),
+      wood: increment(-woodCost),
+      upgradeEndTime: Date.now() + BASE_UPGRADE_TIME_MIN * lvl * 60000,
+    })
+      .then(() => {
+        closeUpgradeModal();
+      })
+      .catch((e) => alert("Error: " + e.message));
+  };
+
+  onAuthStateChanged(auth, (u) => {
+    if (u) {
+      currentUser = u;
+      loginForm.style.display = "none";
+      navbar.style.display = "flex";
+      logoutBtn.style.display = "flex";
+      baridBtn.style.display = "flex";
+      // إظهار أزرار الموبايل عند الدخول
+      mobileControls.style.display = "flex";
+      handleUserProfile(u);
+    } else {
+      currentUser = null;
+      userDocData = null;
+      loginForm.style.display = "block";
+      navbar.style.display = "none";
+      logoutBtn.style.display = "none";
+      baridBtn.style.display = "none";
+      // إخفاء أزرار الموبايل عند الخروج
+      mobileControls.style.display = "none";
+      castleControlsPanel.style.display = "none";
+      Object.values(otherCastles).forEach((c) => scene.remove(c));
+      for (let key in otherCastles) delete otherCastles[key];
+      myCastleMesh = null;
+      bgMusic.pause();
+    }
+  });
+
+  // التعامل مع لوحة المفاتيح
+  const keys = {};
+  window.onkeydown = (e) => (keys[e.code] = true);
+  window.onkeyup = (e) => (keys[e.code] = false);
+
+  // التعامل مع أزرار الموبايل
+  const mobileKeys = { up: false, down: false, left: false, right: false };
+  const attachMobileEvents = (id, key) => {
+    const btn = document.getElementById(id);
+    const start = (e) => {
+      e.preventDefault();
+      mobileKeys[key] = true;
+    };
+    const end = (e) => {
+      e.preventDefault();
+      mobileKeys[key] = false;
+    };
+    btn.addEventListener("mousedown", start);
+    btn.addEventListener("mouseup", end);
+    btn.addEventListener("mouseleave", end);
+    btn.addEventListener("touchstart", start);
+    btn.addEventListener("touchend", end);
+  };
+  attachMobileEvents("m-up", "up");
+  attachMobileEvents("m-down", "down");
+  attachMobileEvents("m-left", "left");
+  attachMobileEvents("m-right", "right");
+
+  window.onresize = () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  };
+
+  // --- 16. حلقة التحريك الرئيسية (Animation Loop) ---
+  function animate() {
+    requestAnimationFrame(animate);
+
+    // منطق التطوير
+    if (userDocData && userDocData.upgradeEndTime) {
+      const now = Date.now();
+      if (now < userDocData.upgradeEndTime) {
+        progressBarSprite.visible = true;
+        const tot = BASE_UPGRADE_TIME_MIN * (userDocData.rank || 1) * 60000;
+        updateProgressBar(1 - (userDocData.upgradeEndTime - now) / tot);
+      } else {
+        progressBarSprite.visible = false;
+        if (now > userDocData.upgradeEndTime + 2000)
+          updateDoc(doc(db, "users", currentUser.uid), {
+            rank: increment(1),
+            power: increment(500),
+            upgradeEndTime: null,
+          });
+      }
+    }
+
+    // تحريك القوافل (التعدين)
+    for (let i = activeCaravans.length - 1; i >= 0; i--) {
+      const c = activeCaravans[i];
+      if (c.state === "TO_MINE") {
+        c.progress += c.speed;
+        if (c.progress >= 1) {
+          c.state = "MINING";
+          c.mineStart = Date.now();
+        }
+      } else if (c.state === "MINING") {
+        if (Date.now() - c.mineStart > MINING_DURATION_MS) {
+          c.state = "RETURN";
+          c.mesh.rotation.y += Math.PI;
+        }
+      } else if (c.state === "RETURN") {
+        c.progress -= c.speed;
+        if (c.progress <= 0) {
+          scene.remove(c.mesh);
+          scene.remove(c.line);
+          activeCaravans.splice(i, 1);
+          if (currentUser) {
+            const userRef = doc(db, "users", currentUser.uid);
+            if (c.targetType === "gold")
+              updateDoc(userRef, { gold: increment(REWARD_GOLD) });
+            else if (c.targetType === "silver")
+              updateDoc(userRef, { silver: increment(REWARD_SILVER) });
+            else if (c.targetType === "wood")
+              updateDoc(userRef, { wood: increment(REWARD_WOOD) });
+          }
+          continue;
+        }
+      }
+      const pos = new THREE.Vector3().lerpVectors(
+        c.start,
+        c.end,
+        c.progress
+      );
+      pos.y = Math.max(pos.y, 15);
+      c.mesh.position.copy(pos);
+      if (c.state !== "MINING")
+        c.mesh.lookAt(c.state === "TO_MINE" ? c.end : c.start);
+    }
+
+    // تحريك الجيوش (الهجوم والتبرع)
+    for (let i = activeArmies.length - 1; i >= 0; i--) {
+      const army = activeArmies[i];
+      army.progress += army.speed;
+      if (army.progress >= 1) {
+        scene.remove(army.mesh);
+        scene.remove(army.line);
+        activeArmies.splice(i, 1);
+        resolveBattle(army);
+      } else {
+        const pos = new THREE.Vector3().lerpVectors(
+          army.start,
+          army.end,
+          army.progress
+        );
+        pos.y += Math.sin(army.progress * Math.PI) * 100;
+        army.mesh.position.copy(pos);
+        army.mesh.lookAt(army.end.x, army.mesh.position.y, army.end.z);
+      }
+    }
+
+    // تحكم الكاميرا
+    const spd = keys["ShiftLeft"] ? 1000 : 300;
+    const moveForward = keys["KeyW"] || mobileKeys.up;
+    const moveBackward = keys["KeyS"] || mobileKeys.down;
+    const moveLeft = keys["KeyA"] || mobileKeys.left;
+    const moveRight = keys["KeyD"] || mobileKeys.right;
+
+    if (moveForward || moveBackward || moveLeft || moveRight) {
+      const dir = new THREE.Vector3();
+      camera.getWorldDirection(dir);
+      dir.y = 0;
+      dir.normalize();
+      const side = new THREE.Vector3()
+        .crossVectors(camera.up, dir)
+        .normalize();
+      const mv = new THREE.Vector3();
+
+      if (moveForward) mv.addScaledVector(dir, spd);
+      if (moveBackward) mv.addScaledVector(dir, -spd);
+      if (moveLeft) mv.addScaledVector(side, spd);
+      if (moveRight) mv.addScaledVector(side, -spd);
+
+      camera.position.add(mv);
+      controls.target.add(mv);
+    }
+
+    if (keys["KeyZ"]) {
+      if (camera.position.y > 200)
+        camera.position.y -= keys["ShiftLeft"] ? 100 : 50;
+    }
+    if (keys["KeyE"]) camera.position.y += keys["ShiftLeft"] ? 100 : 50;
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+  </body>
+</html>
